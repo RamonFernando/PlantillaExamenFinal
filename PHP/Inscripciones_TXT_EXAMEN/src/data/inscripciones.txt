@@ -1,0 +1,7 @@
+Ramon;16;pintura;12
+Ramon;16;pintura;12
+ramon;23;musica;15
+Ramon;32;musica;16
+Ramon;32;musica;16
+Ramon;32;musica;16
+Ramon;37;robotica;15

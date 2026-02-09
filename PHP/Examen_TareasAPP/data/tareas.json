@@ -1,0 +1,23 @@
+[
+    {
+        "id": 1,
+        "titulo": "tarea 1 daw",
+        "descripcion": "Descp. Tarea 1 Daw",
+        "fecha": "2026-02-03",
+        "completada": true
+    },
+    {
+        "id": 3,
+        "titulo": "Tarea 3",
+        "descripcion": "Descripcion de la tarea 3",
+        "fecha": "2026-02-03",
+        "completada": true
+    },
+    {
+        "id": 4,
+        "titulo": "Tarea 4",
+        "descripcion": "Descripcion de la tarea 4",
+        "fecha": "2026-02-03",
+        "completada": true
+    }
+]
