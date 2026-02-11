@@ -1,7 +1,12 @@
 <?php
         function ShowMenuTask(){
             
-        system('cls');
+        // Limpiar la consola (Windows: cls, Unix-like: clear)
+        if (strncasecmp(PHP_OS_FAMILY, 'Windows', 7) === 0) {
+            system('cls');
+        } else {
+            system('clear');
+        }
             echo "\n=====================================\n";
             echo "Bienvenido a la lista de tareas: \n";
             echo "
@@ -24,5 +29,18 @@
         function printPressEnterToContinue(){
             echo "Presione Enter para continuar...";
             fgets(STDIN);
+        }
+        function showNameTask(array $tasks){
+            if(!isValidateTask($tasks)){ // empty
+                message("No hay tareas pendientes");
+                printPressEnterToContinue();
+                return;
+            }
+            message("Lista de tareas:");
+            foreach($tasks as $task){
+                if($task instanceof Task) // validar que es una instancia de Task
+                    echo "ID: " . $task->getId() . " - Título: " . $task->getTitle() . "\n";
+            }
+            printPressEnterToContinue();
         }
 ?>

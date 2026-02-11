@@ -10,6 +10,8 @@
         showTasks($tasks);
         printPressEnterToContinue();
     }
+
+    // Mostrar tareas
     function showTasks(array $tasks){
         foreach($tasks as $task)
             if($task instanceof Task)

@@ -29,7 +29,7 @@
                         message("Cerrando la aplicación...");
                         exit(0);
                     default:
-                        message("Opción no válida. Por favor, ingrese un número del 1 al 6: ");
+                        message("Opción no válida. Por favor, ingrese un número del 0 al 5: ");
                         printPressEnterToContinue();
                         break;
                 }

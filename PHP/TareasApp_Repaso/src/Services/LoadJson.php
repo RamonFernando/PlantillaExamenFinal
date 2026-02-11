@@ -7,6 +7,11 @@ function loadJson(string $path): array {
     }
 
     $container = file_get_contents($path);
+    if(!$container){
+        message("Error al leer el archivo JSON.
+        Asegúrese de que el archivo exista y tenga permisos de lectura.");
+        return [];
+    }
     $data = json_decode($container, true);
 
     if (!is_array($data)) {

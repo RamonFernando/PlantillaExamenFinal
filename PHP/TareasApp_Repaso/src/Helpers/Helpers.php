@@ -8,7 +8,7 @@
         }
     }
     
-    function validateTask($task){
+    function isValidateTask($task){
         if(empty($task)){
             return false;
         }
@@ -35,8 +35,5 @@
     }
 
     function getPathTask(){
-        return __DIR__ . "/../Data/tasks.json";
+        return __DIR__ . "/../Data/task.json";
     }
-
-?>
-?>

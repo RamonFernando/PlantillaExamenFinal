@@ -3,10 +3,10 @@
         function createTaskFromInput (){
             // Implementar la lógica para crear una nueva tarea
 
-            echo "Crear tarea";
+            message("Crear tarea");
 
             do { // Title
-                echo "Ingrese el título de la tarea: ";
+                message("Ingrese el título de la tarea: ");
                 $title = trim(fgets(STDIN));
 
                 if (!validateInput($title))
@@ -15,14 +15,14 @@
             } while (!validateInput($title));
 
             // Description
-            echo "Ingrese la descripción de la tarea: ";
+            message("Ingrese la descripción de la tarea: ");
             $description = trim(fgets(STDIN));
 
             if(validateEmpty($description))
                 $description = "Unknown";
 
             do{
-                echo "Ingrese la fecha de vencimiento de la tarea: ";
+                message("Ingrese la fecha de vencimiento de la tarea: ");
                 $date = trim(fgets(STDIN));
                 
                 if (!validateDate($date))
@@ -31,7 +31,7 @@
             }while(!validateDate($date));
             
             do{
-                echo "Ingrese el estado de la tarea completada(s) o pendiente(n): ";
+                message("Ingrese el estado de la tarea completada(s) o pendiente(n): ");
                 $status = strtolower(trim(fgets(STDIN)));
 
                 if (!validateStatusInput($status))
@@ -49,15 +49,15 @@
         }
         
         function createTaskWrapper(){
-            $path = getPathTask();                          // Obtener la ruta del archivo de tareas
-            $tasks = loadJson($path);                 // Cargar las tareas existentes desde el archivo JSON
+            $path = getPathTask();                      // Obtener la ruta del archivo de tareas
+            $tasks = loadJson($path);             // Cargar las tareas existentes desde el archivo JSON
             
-            $id = generateId($tasks);                // Generar un nuevo ID para la nueva tarea
-            $task = createTaskFromInput();                  // Crear una nueva tarea a partir de la entrada del usuario
-            $task->setId($id);                          // Asignar el ID generado a la nueva tarea
-            $tasks[] = $task;                               // Agregar la nueva tarea al array de tareas
+            $id = generateId($tasks);            // Generar un nuevo ID para la nueva tarea
+            $task = createTaskFromInput();              // Crear una nueva tarea a partir de la entrada del usuario
+            $task->setId($id);                      // Asignar el ID generado a la nueva tarea
+            $tasks[] = $task;                           // Agregar la nueva tarea al array de tareas
             
-            saveJson($path, $tasks);           // Guardar las tareas actualizadas en el archivo JSON
+            saveJson($path, $tasks);       // Guardar las tareas actualizadas en el archivo JSON
             message("Tarea creada exitosamente.");
             printPressEnterToContinue();
         }
